@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-27T11:08:20.373Z",
+  "summary": {
+    "cases": 50,
+    "passed": 50,
+    "pass_rate": "100.0%",
+    "status_accuracy": "100.0%",
+    "retrieval_hit_rate": "100.0%",
+    "pricing_accuracy": "100.0%",
+    "navigation_path_accuracy": "100.0%",
+    "payment_method_accuracy": "100.0%",
+    "out_of_scope_rejection": "100.0%",
+    "link_validity": "100.0%",
+    "price_grounding": "100.0%",
+    "latency_p50": "0.88 ms",
+    "latency_p95": "4.50 ms",
+    "by_language": {
+      "en": "38/38",
+      "hinglish": "6/6",
+      "hi": "4/4",
+      "typo": "2/2"
+    },
+    "kb": {
+      "pages": 104,
+      "chunks": 1935,
+      "plans": 23,
+      "bytes": 1267125
+    },
+    "llm_tokens": 0
+  },
+  "failures": []
+}

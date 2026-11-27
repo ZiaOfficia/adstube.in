@@ -1,0 +1,19 @@
+{
+  "name": "adstube-site-assistant",
+  "private": true,
+  "type": "module",
+  "description": "Website-only knowledge base + in-browser assistant for adstube.in",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node src/build.js",
+    "check": "node src/build.js --check",
+    "test": "node --test test/assistant.test.js",
+    "eval": "node eval/run.js",
+    "inject": "node src/inject.js",
+    "inject:remove": "node src/inject.js --remove",
+    "serve": "node src/serve.js",
+    "e2e": "node e2e/widget.e2e.js"
+  }
+}
