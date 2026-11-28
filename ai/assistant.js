@@ -116,6 +116,7 @@
         var acts = el('span', { class: 'ata-price-links' });
         if (p.detail_url) acts.appendChild(link(p.detail_url, 'Details'));
         (p.buy_links || []).forEach(function (b) { var a = link(b.url, 'Buy Now (' + b.gateway + ')', true); a.className = 'ata-buy'; acts.appendChild(a); });
+        (p.variant_links || []).forEach(function (b) { var a = link(b.url, 'Buy: ' + b.label, true); a.className = 'ata-buy'; acts.appendChild(a); });
         li.appendChild(acts);
         if (p.live === 'verified') li.appendChild(el('small', { class: 'ata-ok', text: '✓ price found on the live page just now' }));
         if (p.live === 'changed') li.appendChild(el('small', { class: 'ata-warn', text: '⚠ price not found on the live page — please check the plan page' }));

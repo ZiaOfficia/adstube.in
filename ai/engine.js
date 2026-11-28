@@ -11,7 +11,7 @@ export const MESSAGES = {
 };
 const MAX_QUERY = 500;
 const NEGATION = 'The website does not list';
-const PAYMENT_HOSTS = ['payu.in', 'u.payu.in', 'pages.razorpay.com', 'rzp.io'];
+const PAYMENT_HOSTS = ['payu.in', 'u.payu.in', 'api.payu.in', 'pages.razorpay.com', 'rzp.io'];
 
 // ---------- language normalisation ----------
 const CANON = {
@@ -359,8 +359,9 @@ function pricingFor(idx, res, plans) {
       plan: planLabel(pl), family: pl.family, amount: pl.primary, currency: 'INR', display: inr(pl.primary) + (primary.gst ? ' + 18% GST' : ''),
       source_url: primary.url, detail_url: detail || '',
       other_prices: pl.conflict ? offers.filter((o) => o.amount !== pl.primary).map((o) => ({ amount: o.amount, display: inr(o.amount), url: o.url, text: o.text })) : [],
-      buy_links: pl.buyLinks.filter((bl) => bl.amount === pl.primary || !bl.amount).sort((a, b) => (b.page === detail) - (a.page === detail)).slice(0, 1).map((bl) => ({ url: bl.href, gateway: bl.gateway, page: bl.page })),
+      buy_links: pl.buyLinks.filter((bl) => bl.verified || bl.amount === pl.primary || !bl.amount).sort((a, b) => (b.page === detail) - (a.page === detail)).slice(0, 1).map((bl) => ({ url: bl.href, gateway: bl.gateway, page: bl.page })),
       context: primary.text,
+      variant_links: (pl.variants || []).map((v) => ({ label: v.label, url: v.href, gateway: v.gateway })),
     });
     addCitation(idx, res, primary.url, primary.text);
     if (detail) addLink(idx, res, detail, `${pl.name || 'Plan'} details`);
@@ -730,12 +731,13 @@ function followUps(res, family) {
 
 // Final gate: every link must be a known page or a recorded payment link; every ₹ amount must be backed by evidence.
 export function validateResponse(idx, res) {
-  const knownBuy = new Set(idx.kb.plans.flatMap((p) => p.buyLinks.map((b) => b.href)));
+  const knownBuy = new Set(idx.kb.plans.flatMap((p) => [...p.buyLinks, ...(p.variants || [])].map((b) => b.href)));
   const okUrl = (u) => idx.pageByUrl.has(u);
   res.links = res.links.filter((l) => okUrl(l.url));
   res.citations = res.citations.filter((c) => okUrl(c.url));
   for (const p of res.pricing) {
     p.buy_links = p.buy_links.filter((b) => knownBuy.has(b.url) && PAYMENT_HOSTS.some((h) => new URL(b.url).hostname.replace(/^www\./, '') === h));
+    p.variant_links = (p.variant_links || []).filter((b) => knownBuy.has(b.url));
     if (!okUrl(p.source_url)) p.source_url = '';
     if (p.detail_url && !okUrl(p.detail_url)) p.detail_url = '';
   }

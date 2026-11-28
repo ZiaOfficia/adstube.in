@@ -40,6 +40,8 @@ function familyFor(url, unit, text) {
   return unit || 'views';
 }
 
+const PAY_OVERRIDES = JSON.parse(fs.readFileSync(new URL('./payment-links.json', import.meta.url), 'utf8'));
+
 function buildPlans(pages) {
   // A plan is identified by category + name (or quantity when the site shows no name).
   const plans = new Map();
@@ -94,6 +96,11 @@ function buildPlans(pages) {
     const detail = pl.offers.find((o) => o.url === pl.detailUrl && o.headline);
     pl.primary = detail ? detail.amount : pl.offers[0].amount;
     pl.conflict = amounts.length > 1;
+    // Owner-verified payment links replace whatever the extractor guessed (see payment-links.json).
+    const href = PAY_OVERRIDES[pl.id];
+    if (href) pl.buyLinks = [{ href, gateway: 'PayU', page: pl.detailUrl || '', amount: null, verified: true }];
+    const v = PAY_OVERRIDES.variants?.[pl.id];
+    if (v) pl.variants = [{ label: v.label, href: v.href, gateway: 'PayU' }];
   }
   return [...plans.values()].filter((p) => p.offers.length);
 }

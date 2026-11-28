@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { parseHtml } from './html.js';
 
 // Payment gateways the site actually links to. Anything else is never offered as a payment link.
-export const PAYMENT_HOSTS = { 'payu.in': 'PayU', 'u.payu.in': 'PayU', 'pages.razorpay.com': 'Razorpay', 'rzp.io': 'Razorpay' };
+export const PAYMENT_HOSTS = { 'payu.in': 'PayU', 'u.payu.in': 'PayU', 'api.payu.in': 'PayU', 'pages.razorpay.com': 'Razorpay', 'rzp.io': 'Razorpay' };
 const CHUNK_CHARS = Number(process.env.KB_CHUNK_CHARS || 900);
 
 export const sha = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);

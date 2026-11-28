@@ -1,0 +1,31 @@
+{
+  "_note": "Owner-verified PayU links, keyed by plan id in kb.json. These REPLACE whatever the extractor guessed. Edit here, then run: npm run build",
+  "views-get-plan": "https://payu.in/invoice/0FA18E40EC40F6918BD6CCF3833E00BE3B942186A1B7A556AA8BF0F53CA00BDE/C5D00C5F83D0C58C84CA93F695887F71",
+  "views-set-plan": "https://payu.in/invoice/24B1F69DB8E71685E90F59916E3E262BA53015027341C4492109C93CDD1C1B23/C5D00C5F83D0C58C84CA93F695887F71",
+  "views-go-plan": "https://payu.in/invoice/BC35757877189A2169619F0ECBCBE65392039EB0E845F1AE44F51A47D2DB6BF9/C5D00C5F83D0C58C84CA93F695887F71",
+  "views-walk-plan": "https://payu.in/invoice/FED09A4883C499ED12C557592E841AC85F2CD1F622434E2B077226F3A0860191/C5D00C5F83D0C58C84CA93F695887F71",
+  "views-run-plan": "https://payu.in/invoice/A0A8BABB7939C900A51B93C4730292B308E1E741F3D46F312BB4A1EC10C17F5A/C5D00C5F83D0C58C84CA93F695887F71",
+  "views-fly-plan": "https://payu.in/invoice/0E78F5B15297D205B1A5D21E61F53DDD56C461264D357C10FBC7FD36DEF757D4/C5D00C5F83D0C58C84CA93F695887F71",
+  "subscribers-tiny-plan": "https://u.payu.in/PAYUMN/LIlPt6yG7ewu",
+  "subscribers-compact-plan": "https://u.payu.in/PAYUMN/nInPu6fGeerp",
+  "subscribers-moderate-plan": "https://u.payu.in/PAYUMN/bI6bbUplRfVg",
+  "subscribers-ample-plan": "https://u.payu.in/PAYUMN/TIanYAlgCOnG",
+  "subscribers-huge-plan": "https://u.payu.in/PAYUMN/LrU7mkDTwFOh",
+  "subscribers-giant-plan": "https://u.payu.in/PAYUMN/jJECZkxiuhIa",
+  "watchtime-bronze-plan": "https://u.payu.in/PAYUMN/yIHPO6SscE85",
+  "watchtime-silver-plan": "https://u.payu.in/PAYUMN/TIgbnUeiHLvy",
+  "watchtime-gold-plan": "https://u.payu.in/PAYUMN/mrOLdv8gxXaA",
+  "watchtime-platinum-plan": "https://u.payu.in/PAYUMN/1IFPg6xsLvxw",
+  "watchtime-diamond-plan": "https://u.payu.in/PAYUMN/aJh9LSMJenqY",
+  "watchtime-ace-plan": "https://u.payu.in/PAYUMN/fIobuUDidmg3",
+  "revenue-test-plan": "https://payu.in/web/ACA376E58F4F21BF7C332EBD83C6FBB6",
+  "revenue-lite-plan": "https://payu.in/web/15B7704BC2346F081A8439B8943DCD39",
+  "revenue-grow-plan": "https://payu.in/web/DBCED504A1D516B5FF1BB51C93429056",
+  "revenue-amplify-plan": "https://payu.in/web/76AA32D1E97D681D2DC43E02D84E2F2D",
+  "revenue-pro-plan": "https://payu.in/web/EC401B27B5125A54C4F9CACEC785DE37",
+  "variants": {
+    "watchtime-silver-plan": { "label": "Silver Plan - 2,000 Hours Without Views (₹8,000)", "href": "https://u.payu.in/PAYUMN/irr7JkMdKhmn" },
+    "watchtime-gold-plan": { "label": "Gold Plan - 3,000 Hours Without Views (₹12,000)", "href": "https://u.payu.in/PAYUMN/rIzi21taBI2V" },
+    "watchtime-platinum-plan": { "label": "Platinum Plan - 4,000 Hours Without Views (₹15,000)", "href": "https://u.payu.in/PAYUMN/xIRbIUti4lmb" }
+  }
+}

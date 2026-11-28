@@ -71,7 +71,7 @@ describe('knowledge base', () => {
     }
   });
   test('all plan buy links point to an allowlisted payment host', () => {
-    for (const pl of kb.plans) for (const b of pl.buyLinks) assert.match(new URL(b.href).hostname, /^(u\.)?payu\.in$|^pages\.razorpay\.com$/);
+    for (const pl of kb.plans) for (const b of pl.buyLinks) assert.match(new URL(b.href).hostname, /^((u|api).)?payu.in$|^pages\.razorpay\.com$/);
   });
 });
 
